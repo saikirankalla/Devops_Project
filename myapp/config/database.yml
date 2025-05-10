@@ -1,0 +1,20 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: 5
+  timeout: 5000
+  host: <%= ENV['DB_HOST'] || 'postgres' %>  # Update this to 'postgres'
+  username: <%= ENV['DB_USERNAME'] || 'user' %>
+  password: <%= ENV['DB_PASSWORD'] || 'password' %>
+  database: <%= ENV['DB_NAME'] || 'myapp_development' %>
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+  database: <%= ENV['DB_NAME'] || 'myapp_test' %>
+
+production:
+  <<: *default
+  database: <%= ENV['DB_NAME'] || 'myapp_production' %>

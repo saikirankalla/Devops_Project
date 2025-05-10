@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rails-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rails-app
+  template:
+    metadata:
+      labels:
+        app: rails-app
+    spec:
+      containers:
+        - name: rails-app
+          image: saikiran33/myapp-web:latest  # Correct image reference
+          ports:
+            - containerPort: 80
+          env:
+            - name: DB_HOST
+              value: "postgres"  # The service name for your PostgreSQL database
+            - name: DB_USERNAME
+              value: "user"  # Replace with your actual DB username if different
+            - name: DB_PASSWORD
+              value: "password"  # Replace with your actual DB password if different
+            - name: DB_NAME
+              value: "myapp_development"  # Replace with your actual DB name
